@@ -183,7 +183,9 @@ from jwql.utils.constants import (
     MAX_LEN_FILTER,
     MAX_LEN_INSTRUMENT,
     MAX_LEN_MONITOR,
-    MAX_LEN_PATH
+    MAX_LEN_OBS,
+    MAX_LEN_PATH,
+    MAX_LEN_PROPOSAL
 )
 
 
@@ -391,3 +393,14 @@ class NirspecAnomaly(models.Model):
     class Meta:
         managed = True
         db_table = "nirspec_anomaly"
+
+
+class PreviewImageObservation(models.Model):
+    program = models.CharField(max_length=MAX_LEN_PROPOSAL)
+    observation = models.CharField(max_length=MAX_LEN_OBS)
+    processed_at = models.DateTimeField()
+
+    class Meta:
+        managed = True
+        db_table = "preview_image_observation"
+        unique_together = (("program", "observation"),)

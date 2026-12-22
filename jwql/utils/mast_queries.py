@@ -55,6 +55,11 @@ def get_all_programs_and_times(tap_url=TAP_URL, page_size=1000):
     while True:
         # Each page starts after the last program ID of the previous one.
         after = last_id.replace("'", "''")
+
+        from datetime import datetime
+        print('Submitting mast query', datetime.now())
+
+
         page = service.run_async(
             f"SELECT TOP {page_size} proposal_id, MAX(t_max) AS last_t_max "
             f"{WHERE} AND proposal_id > '{after}' "
@@ -66,6 +71,9 @@ def get_all_programs_and_times(tap_url=TAP_URL, page_size=1000):
             latest[str(row["proposal_id"])] = float(row["last_t_max"])
         last_id = str(page["proposal_id"][-1])
 
+
+    print('Submitting independent check mast query', datetime.now())
+
     # Independent check that nothing was skipped.
     count = service.run_async(
         f"SELECT COUNT(DISTINCT proposal_id) AS n {WHERE}"
@@ -73,6 +81,9 @@ def get_all_programs_and_times(tap_url=TAP_URL, page_size=1000):
     expected = int(count["n"][0])
     if len(latest) < expected:
         raise RuntimeError(f"Got {len(latest)} of {expected} programs")
+
+
+    print('Done, putting prog list together', datetime.now())
 
     programs = [
         (pid, Time(mjd, format="mjd", scale="utc").to_datetime())

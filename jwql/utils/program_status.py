@@ -15,12 +15,14 @@ URL = "https://www.stsci.edu/jwst-program-info/visits/?program={}&download="
 # or skipped visit shows up with its own pending status. "Executed"
 # implies that data are still on their way to the archive, implying that for our
 # purposes, the observation is not complete.
-# It's not uncommon for observations to get stuck in the "Collecting" state,
-# so we include this with the list of states indicating an observation is complete.
+# It's not uncommon for observations to get stuck in the "Collecting" or "Executed"
+# states, so we include these with the list of states indicating an observation is complete.
 # Complete programs will have their time since last data collection checked,
 # as a way of adding in a delay for incoming data to get into the archive.
-DONE = {"completed", "archived", "failed", "skipped", "collecting"}
+DONE = {"completed", "archived", "failed", "skipped", "collecting", "executed", "executing"}
 
+# Statuses of visits that produced (or are producing) data.
+DATA = {"archived", "completed", "collecting", "executing", "executed"}
 
 
 def parse_report(xml_data):

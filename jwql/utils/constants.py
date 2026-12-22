@@ -726,6 +726,7 @@ MONITOR_TABLE_NAMES = [
     "nirspec_readnoise_query_history", "nirspec_readnoise_stats",
     "miri_ta_query_history", "miri_ta_stats",
     "nirspec_ta_query_history", "nirspec_ta_stats", "nirspec_wata_stats", "nirspec_msata_stats",
+    "preview_image_observation",
     "wisp_finder_b4_query_history"
 ]
 
